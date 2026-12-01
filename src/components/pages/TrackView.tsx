@@ -11,7 +11,6 @@ import { TemplateCard } from "@/components/templates/TemplateCard";
 /** One track: the programme as a file explorer, outcomes, stack and final project. */
 export function TrackView({ track }: { track: Track }) {
   const [open, setOpen] = useState(0);
-  const mod = track.modules[open];
   const tone = toneVar(track.tone);
   const related = templates.filter((t) => t.track === track.slug);
   const i = tracks.findIndex((t) => t.slug === track.slug);
@@ -53,20 +52,27 @@ export function TrackView({ track }: { track: Track }) {
                   </li>
                 ))}
               </ul>
-              <div key={open} role="tabpanel" className="grid content-start gap-5 p-6 animate-[fade_400ms_ease-out]">
-                <p className="t-label" style={{ color: tone }}>
-                  módulo {String(open + 1).padStart(2, "0")} de {String(track.modules.length).padStart(2, "0")}
-                </p>
-                <h2 className="t-h2 text-[clamp(1.75rem,3vw,2.5rem)]!">{mod.title}</h2>
-                <ul className="grid gap-3">
-                  {mod.topics.map((t) => (
-                    <li key={t} className="flex items-baseline gap-3 border-t border-line pt-3">
-                      <span className="t-mono text-str">✔</span>
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {track.modules.map((m, k) => (
+                <div
+                  key={m.title}
+                  role="tabpanel"
+                  hidden={k !== open}
+                  className={k === open ? "grid content-start gap-5 p-6 animate-[fade_400ms_ease-out]" : "hidden"}
+                >
+                  <p className="t-label" style={{ color: tone }}>
+                    módulo {String(k + 1).padStart(2, "0")} de {String(track.modules.length).padStart(2, "0")}
+                  </p>
+                  <h2 className="t-h2 text-[clamp(1.75rem,3vw,2.5rem)]!">{m.title}</h2>
+                  <ul className="grid gap-3">
+                    {m.topics.map((t) => (
+                      <li key={t} className="flex items-baseline gap-3 border-t border-line pt-3">
+                        <span className="t-mono text-str">✔</span>
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </Window>
           <style>{`@keyframes fade { from { opacity: 0; transform: translateX(8px); } }`}</style>

@@ -3,6 +3,8 @@
  * Edit this file to change tracks, tunnel stages, templates or contact data.
  */
 
+export const SITE_URL = "https://suezacademy.ao";
+
 export const contact = {
   phone: "+244 924 117 200",
   phoneHref: "tel:+244924117200",

@@ -56,11 +56,14 @@ export function PageIntro({
       <div className="shell grid gap-6">
         <Scramble text={label} className="t-label text-suez" />
         <h1 className="t-h1 max-w-[20ch]" aria-label={title}>
-          {title.split(" ").map((w, i) => (
-            <span key={i} className="mr-[0.22em] inline-block overflow-hidden pb-[0.08em] align-bottom" aria-hidden="true">
-              <span data-w className="inline-block">
-                {w}
+          {title.split(" ").map((w, i, arr) => (
+            <span key={i} aria-hidden="true">
+              <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+                <span data-w className="inline-block">
+                  {w}
+                </span>
               </span>
+              {i < arr.length - 1 ? " " : null}
             </span>
           ))}
         </h1>

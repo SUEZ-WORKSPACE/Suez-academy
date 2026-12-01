@@ -97,17 +97,20 @@ export function Hero() {
           </p>
           <h1 className="t-display !text-[clamp(2.75rem,6.6vw,6.5rem)]" aria-label="Aprende a programar o futuro de Angola.">
             <span className="whitespace-nowrap">
-              {title.map((w) => (
-                <span key={w} className="mr-[0.22em] inline-block overflow-hidden pb-[0.06em] align-bottom">
-                  <span data-word className="inline-block">{w}</span>
+              {title.map((w, idx) => (
+                <span key={w}>
+                  <span className="inline-block overflow-hidden pb-[0.06em] align-bottom">
+                    <span data-word className="inline-block">{w}</span>
+                  </span>
+                  {idx < title.length - 1 ? " " : null}
                 </span>
               ))}
-            </span>
+            </span>{" "}
             <span className="block overflow-hidden pb-[0.06em]">
               <span data-word className="inline-block min-h-[1em]">
                 <Verb />
               </span>
-            </span>
+            </span>{" "}
             <span className="inline-block overflow-hidden pb-[0.06em] align-bottom">
               <span data-word className="inline-block">
                 o futuro<span className="text-suez">.</span>
