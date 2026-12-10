@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { contact, nav, sisterSites, socials, tracks } from "@/content/academy";
+import { contact, nav, openSource, sisterSites, socials, tracks } from "@/content/academy";
 import { Logo, Mark } from "./Logo";
 import { SocialIcon } from "./SocialIcon";
 
@@ -48,6 +48,11 @@ export function Footer() {
           {sisterSites.map((s) => (
             <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="link w-fit text-[0.9375rem] text-ink-soft">
               {s.label} ↗
+            </a>
+          ))}
+          {openSource.map((p) => (
+            <a key={p.id} href={p.url} target="_blank" rel="noopener noreferrer" className="link w-fit text-[0.9375rem] text-ink-soft">
+              {p.name} <span className="t-label text-str">open-source</span> ↗
             </a>
           ))}
         </div>

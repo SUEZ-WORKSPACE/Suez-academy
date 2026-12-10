@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { method, stackTicker, templates, tracks, type Track } from "@/content/academy";
+import { method, openSource, stackTicker, templates, tracks, type Track } from "@/content/academy";
 import { say } from "@/lib/bit";
 import { FULL, ScrollTrigger, gsap } from "@/lib/motion";
 import { useIsoLayoutEffect } from "@/lib/useReveal";
@@ -236,6 +236,65 @@ export function TemplatesPreview() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {templates.slice(0, 3).map((t) => (
             <TemplateCard key={t.id} template={t} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Open-source solutions from Suez, with a link to play and to the repository. */
+export function OpenSource() {
+  return (
+    <section className="section border-t border-line" data-bit="Este é open-source: podes jogar e contribuir 🧑‍💻">
+      <div className="shell">
+        <SectionHead label="// open-source" title="Código aberto, feito em Luanda." />
+        <div className="grid gap-5">
+          {openSource.map((p) => (
+            <article key={p.id} data-reveal className="grid overflow-hidden rounded-lg border border-line bg-surface lg:grid-cols-[1.1fr_1fr]">
+              <div className="grid content-start gap-5 p-6 sm:p-10">
+                <p className="t-label flex flex-wrap items-center gap-3 text-ink-faint">
+                  <span className="text-str">● em desenvolvimento</span>
+                  <span>licença {p.license}</span>
+                </p>
+                <h3 className="t-h2">{p.name}</h3>
+                <p className="t-lead">{p.tagline}</p>
+                <p className="text-ink-soft">{p.description}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {p.stack.map((s) => (
+                    <span key={s} className="t-label rounded-sm border border-line-strong px-1.5 py-0.5 text-ink-soft">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn">
+                    <span className="t-mono">▶</span> Jogar agora <span className="arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                    Ver no GitHub <span className="arrow" aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+              <div className="t-mono grid content-center gap-3 border-t border-line bg-ground p-6 text-[0.875rem] sm:p-10 lg:border-l lg:border-t-0">
+                <p className="text-ink-faint">
+                  <span className="text-str">$</span> git clone {p.repo.replace("https://", "")}
+                </p>
+                <p className="text-ink-faint">
+                  <span className="text-str">$</span> cat README.md
+                </p>
+                <ul className="grid gap-2">
+                  {p.features.map((f) => (
+                    <li key={f} className="text-ink-soft">
+                      <span className="text-str">✔</span> {f}
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-ink-faint">
+                  <span className="text-kw">→</span> {p.url.replace(/^https:\/\/|\/$/g, "")}
+                </p>
+              </div>
+            </article>
           ))}
         </div>
       </div>

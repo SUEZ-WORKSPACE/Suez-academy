@@ -727,6 +727,34 @@ export const templates: Template[] = [
   },
 ];
 
+export type OpenSourceProject = {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  url: string;
+  repo: string;
+  license: string;
+  stack: string[];
+  features: string[];
+};
+
+/** Open-source solutions built by Suez Inovações, free to play, read and contribute to. */
+export const openSource: OpenSourceProject[] = [
+  {
+    id: "kamba",
+    name: "Kamba",
+    tagline: "Desafios de JavaScript a contra-relógio, em salas de 4 a 8 devs.",
+    description:
+      "Um jogo online onde cada pergunta tem 10 a 25 segundos: a resposta sai da tua cabeça, não de um chat de IA. Cinco ligas, do Ndengue ao Soba, e um modo Arcade para aprenderes sem pressão.",
+    url: "https://labs.suezacademy.ao/",
+    repo: "https://github.com/Yuri-Joel/quiz-games",
+    license: "AGPL-3.0",
+    stack: ["Next.js", "TypeScript", "Tailwind", "PixiJS", "Socket.IO"],
+    features: ["Arcade com explicações", "Desafio do dia com ranking", "Perguntas geradas por modelos", "Contribuis com perguntas"],
+  },
+];
+
 /** How a cohort works, drawn as a git graph on the home page. */
 export const method = [
   { hash: "a1f9c3e", title: "Escolhes a trilha", text: "Onze especialidades, da base da computação ao 3D, da rede à IA." },
