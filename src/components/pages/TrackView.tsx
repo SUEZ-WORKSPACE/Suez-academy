@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { templates, tracks, type Track } from "@/content/academy";
+import { levels, templates, tracks, type Track } from "@/content/academy";
 import { Code, Window } from "@/components/site/Code";
 import { PageIntro, PageShell } from "@/components/site/PageShell";
 import { toneVar } from "@/components/home/Sections";
@@ -23,10 +23,13 @@ export function TrackView({ track }: { track: Track }) {
           <Link href={`/contactos?inscricao=1&formacao=${track.slug}`} className="btn">
             Inscrever-me nesta trilha <span className="arrow" aria-hidden="true">→</span>
           </Link>
-          <Link href="/aprender" className="btn btn-ghost">
-            <span className="t-mono text-suez">▶</span> Ver no túnel
+          <Link href={`/desafios?formacao=${track.slug}`} className="btn btn-ghost">
+            <span className="t-mono text-suez">?</span> Testar o que já sei
           </Link>
         </div>
+        <p className="t-label mt-5 text-ink-faint">
+          nível de entrada: <span style={{ color: toneVar(track.tone) }}>{levels.find((l) => l.id === track.level)?.label.toLowerCase()}</span>
+        </p>
       </PageIntro>
 
       <section className="shell grid gap-6 pb-20 lg:grid-cols-12">

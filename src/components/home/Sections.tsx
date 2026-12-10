@@ -82,11 +82,10 @@ export function TrackCard({ track }: { track: Track }) {
 export function Tracks() {
   return (
     <section id="trilhas" className="section relative" data-bit="Passa o rato pelas trilhas: elas mexem-se 😄">
-      <div className="grid-bg pointer-events-none absolute inset-0 -z-10" />
       <div className="shell">
         <SectionHead
           label="// especialidades"
-          title="Seis trilhas. Um só objetivo: pôr-te a construir."
+          title="Onze trilhas. Um só objetivo: pôr-te a construir."
           lead="Cada trilha é desenhada por engenheiros da Suez Inovações e termina com um projecto real no teu portfólio."
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -247,7 +246,6 @@ export function TemplatesPreview() {
 export function Cta() {
   return (
     <section className="relative isolate overflow-hidden border-t border-line" data-bit="Então, bora? 🚀">
-      <div className="grid-bg absolute inset-0 -z-10" />
       <Mark className="absolute left-1/2 top-1/2 -z-10 h-[640px] w-[640px] -translate-x-1/2 -translate-y-1/2 text-suez opacity-[0.08]" />
       <div className="shell grid justify-items-center gap-8 py-32 text-center">
         <p className="t-label text-str">$ git commit -m &quot;comecei a minha carreira em tech&quot;</p>
@@ -261,6 +259,52 @@ export function Cta() {
             Ver formações
           </Link>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** Home teaser for /desafios: a mini chalkboard with one sample question. */
+export function ChallengeTeaser() {
+  return (
+    <section className="section" data-bit="Achas que sabes? Prova no quadro 😏">
+      <div className="shell grid items-center gap-12 lg:grid-cols-2">
+        <div className="grid gap-6">
+          <Scramble text="// desafios" className="t-label text-suez" />
+          <h2 data-reveal className="t-h2">Entra na sala e responde ao que está no quadro.</h2>
+          <p data-reveal className="t-lead">
+            Uma sala por formação, perguntas do iniciante ao avançado, sorteadas a cada tentativa. Descobre o teu nível antes de te inscreveres.
+          </p>
+          <div data-reveal>
+            <Link href="/desafios" className="btn">
+              <span className="t-mono">?</span> Fazer um desafio <span className="arrow" aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+        <Link
+          href="/desafios"
+          data-reveal
+          aria-label="Ir para os desafios"
+          className="group block rounded-md bg-[linear-gradient(135deg,#6b4a2e,#4a3220)] p-3 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.9)] transition-transform duration-500 hover:-rotate-1"
+        >
+          <div className="grid gap-4 rounded-sm bg-[linear-gradient(160deg,#18392f,#10291f)] p-6 text-[#eef3ea] shadow-[inset_0_0_40px_rgb(0_0_0/0.45)] sm:p-8">
+            <p className="t-label text-[#cfe3d6]/70">pergunta 03/10 · intermédio</p>
+            <p className="t-h3">Que comando envia commits para o repositório remoto?</p>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {["git commit", "git push", "git clone", "git status"].map((o, i) => (
+                <span
+                  key={o}
+                  className={`t-mono flex items-center gap-3 rounded-md border-2 border-[#cfe3d6]/30 px-3 py-2.5 text-[0.875rem] transition-colors duration-300 ${
+                    i === 1 ? "group-hover:border-[#7ee7a8] group-hover:bg-[#7ee7a8]/10" : ""
+                  }`}
+                >
+                  <span className="grid h-6 w-6 place-items-center rounded-full border-2 border-[#cfe3d6]/45 text-[0.75rem]">{"ABCD"[i]}</span>
+                  {o}
+                </span>
+              ))}
+            </div>
+          </div>
+        </Link>
       </div>
     </section>
   );

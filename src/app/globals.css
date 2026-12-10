@@ -125,15 +125,6 @@ h1, h2, h3 { text-wrap: balance; }
 .shell { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: var(--section); }
 
-/* Faint code grid behind sections that ask for it. */
-.grid-bg {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--line) 60%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--line) 60%, transparent) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
-}
-
 /* ---------- buttons ---------- */
 .btn {
   display: inline-flex;

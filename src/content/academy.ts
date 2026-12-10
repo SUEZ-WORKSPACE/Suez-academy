@@ -31,14 +31,25 @@ export const nav = [
   { href: "/formacoes", label: "Formações" },
   { href: "/aprender", label: "O que vais aprender" },
   { href: "/templates", label: "Templates" },
+  { href: "/desafios", label: "Desafios" },
   { href: "/contactos", label: "Contactos" },
 ];
 
 /** Syntax colour of each track: one of the code tokens defined in globals.css. */
 export type Tone = "fn" | "kw" | "str" | "num" | "type" | "accent";
 
+/** Entry level of a track, also the levels of the challenge questions. */
+export type Level = "iniciante" | "intermedio" | "avancado";
+
+export const levels: { id: Level; label: string; hint: string }[] = [
+  { id: "iniciante", label: "Iniciante", hint: "Nunca programaste ou estás a começar." },
+  { id: "intermedio", label: "Intermédio", hint: "Já fizeste projectos pequenos e queres ir mais longe." },
+  { id: "avancado", label: "Avançado", hint: "Trabalhas na área e queres especializar-te." },
+];
+
 export type Track = {
   slug: string;
+  level: Level;
   code: string;
   title: string;
   short: string;
@@ -56,6 +67,7 @@ export type Track = {
 export const tracks: Track[] = [
   {
     slug: "engenharia-de-software",
+    level: "intermedio",
     code: "01",
     title: "Engenharia de Software e Práticas Modernas",
     short: "Full-stack prático com Node.js/React e C#/.NET/Angular, com Clean Code.",
@@ -88,6 +100,7 @@ export const tracks: Track[] = [
   },
   {
     slug: "devops-e-cloud",
+    level: "avancado",
     code: "02",
     title: "DevOps e Cloud Computing",
     short: "Pipelines CI/CD na prática, nos provedores de nuvem líderes: Microsoft Azure, AWS e outros.",
@@ -121,6 +134,7 @@ export const tracks: Track[] = [
   },
   {
     slug: "redes-e-infraestrutura",
+    level: "intermedio",
     code: "03",
     title: "Redes, Infraestrutura e Cibersegurança",
     short: "Administração de redes corporativas e laboratórios focados em certificações como a Cisco.",
@@ -153,6 +167,7 @@ export const tracks: Track[] = [
   },
   {
     slug: "ciberseguranca-pratica",
+    level: "avancado",
     code: "04",
     title: "Cibersegurança Prática: Defensiva e Ofensiva",
     short: "Diagnóstico de vulnerabilidades, segurança em redes locais e conformidade para a banca e as telecomunicações.",
@@ -185,6 +200,7 @@ export const tracks: Track[] = [
   },
   {
     slug: "product-management",
+    level: "intermedio",
     code: "05",
     title: "Product Management e Design Thinking",
     short: "Transformar ideias em produtos tecnológicos viáveis para África, especialmente para o utilizador angolano.",
@@ -217,6 +233,7 @@ export const tracks: Track[] = [
   },
   {
     slug: "carreira-e-soft-skills",
+    level: "iniciante",
     code: "06",
     title: "Aceleração de Carreira & Soft Skills",
     short: "Metodologias ágeis e gestão de projectos: Scrum e Kanban na prática, em squads simuladas.",
@@ -246,6 +263,146 @@ export const tracks: Track[] = [
     ],
     stack: ["Scrum", "Kanban", "Jira", "Trello", "GitHub", "LinkedIn"],
     project: "Várias sprints numa squad simulada, com entregas, retrospectivas e um portfólio no fim.",
+  },
+  {
+    slug: "base-da-computacao",
+    level: "iniciante",
+    code: "07",
+    title: "Base da Computação",
+    short: "Como um computador funciona por dentro: binário, hardware, sistema operativo e internet.",
+    description:
+      "O ponto de partida para quem nunca estudou informática. Percebes o que acontece dentro da máquina, do bit ao sistema operativo, antes de escrever a primeira linha de código.",
+    tone: "type",
+    glyph: "01",
+    file: "bits.txt",
+    snippet: ["A  = 65  = 0100 0001", "1 byte    = 8 bits", "1 KB      = 1024 bytes", "CPU → RAM → disco"],
+    modules: [
+      { title: "Representar informação", topics: ["Binário e hexadecimal", "Bits, bytes e unidades", "Texto, imagem e som em números"] },
+      { title: "Hardware", topics: ["CPU, memória e armazenamento", "Periféricos", "Montar e diagnosticar um PC"] },
+      { title: "Sistema operativo", topics: ["Ficheiros e pastas", "Processos e memória", "Windows e Linux"] },
+      { title: "Redes e internet", topics: ["Como chega uma página ao ecrã", "IP, DNS e browser", "Wi-Fi e dados móveis"] },
+      { title: "Segurança no dia-a-dia", topics: ["Palavras-passe e 2FA", "Phishing", "Cópias de segurança"] },
+      { title: "Ferramentas", topics: ["Terminal pela primeira vez", "Editor de código", "Pesquisar e ler documentação"] },
+    ],
+    outcomes: [
+      "Explicar como um computador guarda e processa informação",
+      "Usar o terminal e o sistema operativo com confiança",
+      "Estar pronto para começar qualquer trilha de programação",
+    ],
+    stack: ["Windows", "Linux", "Terminal", "VS Code"],
+    project: "Um guia ilustrado, feito por ti, que explica a um amigo o caminho de uma mensagem do WhatsApp.",
+  },
+  {
+    slug: "fundamentos-de-programacao",
+    level: "iniciante",
+    code: "08",
+    title: "Fundamentos de Programação e Lógica",
+    short: "Lógica, algoritmos e a primeira linguagem: pensar como programador antes de escolher uma stack.",
+    description:
+      "Variáveis, condições, ciclos, funções e estruturas de dados, com exercícios diários. A base que todas as outras trilhas assumem que já tens.",
+    tone: "str",
+    glyph: "{}",
+    file: "ola.py",
+    snippet: ["for aluno in turma:", "    if aluno.nota >= 10:", "        print(\"aprovado\")", "    else: ajudar(aluno)"],
+    modules: [
+      { title: "Lógica", topics: ["Algoritmos do quotidiano", "Fluxogramas e pseudocódigo", "Decompor problemas"] },
+      { title: "Primeira linguagem", topics: ["Python passo a passo", "Variáveis e tipos", "Entrada e saída"] },
+      { title: "Controlo de fluxo", topics: ["Condições", "Ciclos", "Funções"] },
+      { title: "Estruturas de dados", topics: ["Listas e dicionários", "Strings", "Ficheiros"] },
+      { title: "Resolver problemas", topics: ["Desafios diários", "Depuração", "Complexidade, sem medo"] },
+      { title: "Boas práticas", topics: ["Nomes claros", "Git desde o primeiro dia", "Ler código dos outros"] },
+    ],
+    outcomes: [
+      "Transformar um problema num algoritmo",
+      "Escrever programas pequenos, do zero, sem copiar",
+      "Escolher a próxima trilha sabendo do que gostas",
+    ],
+    stack: ["Python", "JavaScript", "Git", "VS Code"],
+    project: "Um jogo de terminal, ou uma pequena ferramenta útil, escrita por ti e publicada no GitHub.",
+  },
+  {
+    slug: "programacao-web",
+    level: "iniciante",
+    code: "09",
+    title: "Programação Web",
+    short: "HTML, CSS e JavaScript a sério: sites rápidos, acessíveis e publicados na internet.",
+    description:
+      "Do primeiro ficheiro HTML a um site publicado com o teu domínio. Aprendes a web como ela é: HTML semântico, CSS moderno, JavaScript no browser e HTTP.",
+    tone: "fn",
+    glyph: "<>",
+    file: "index.html",
+    snippet: ["<main class=\"hero\">", "  <h1>Olá, Luanda</h1>", "  <button id=\"cta\">Começar</button>", "</main>"],
+    modules: [
+      { title: "HTML", topics: ["Estrutura e semântica", "Formulários", "Acessibilidade"] },
+      { title: "CSS", topics: ["Box model", "Flexbox e Grid", "Responsivo e mobile-first"] },
+      { title: "JavaScript", topics: ["DOM e eventos", "fetch e JSON", "Módulos"] },
+      { title: "A web por dentro", topics: ["HTTP e HTTPS", "DevTools", "Performance"] },
+      { title: "Ferramentas", topics: ["Git e GitHub", "npm e Vite", "Introdução a React"] },
+      { title: "Publicar", topics: ["Domínio e hosting", "SEO básico", "Formulários reais"] },
+    ],
+    outcomes: [
+      "Construir um site responsivo do zero, sem template",
+      "Dar interactividade a uma página com JavaScript",
+      "Publicar e manter um site na internet",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "Git", "Vite", "React"],
+    project: "O teu portfólio pessoal, ou o site de um negócio local, publicado com domínio próprio.",
+  },
+  {
+    slug: "javascript-animacao-3d",
+    level: "avancado",
+    code: "10",
+    title: "JavaScript, Animação e 3D na Web",
+    short: "three.js, WebGL e GSAP: interfaces que se mexem e cenas 3D que correm no browser.",
+    description:
+      "Para quem já programa em JavaScript e quer criar experiências como as deste site: animação com GSAP, cenas 3D com three.js, shaders e performance em telemóveis.",
+    tone: "kw",
+    glyph: "◭",
+    file: "cena.js",
+    snippet: ["const cubo = new Mesh(geo, mat);", "scene.add(cubo);", "gsap.to(cubo.rotation, {", "  y: Math.PI * 2, repeat: -1 });"],
+    modules: [
+      { title: "JavaScript avançado", topics: ["Event loop", "requestAnimationFrame", "Módulos e bundlers"] },
+      { title: "Animação na UI", topics: ["CSS transitions e keyframes", "GSAP e timelines", "ScrollTrigger"] },
+      { title: "Canvas 2D", topics: ["Desenhar e animar", "Partículas", "Interacção com o rato"] },
+      { title: "three.js", topics: ["Cena, câmara e renderer", "Geometrias, materiais e luz", "Carregar modelos glTF"] },
+      { title: "Shaders", topics: ["GLSL do zero", "Vertex e fragment shaders", "Efeitos de pós-processamento"] },
+      { title: "Performance e acessibilidade", topics: ["60 fps em telemóveis", "Libertar memória da GPU", "prefers-reduced-motion"] },
+    ],
+    outcomes: [
+      "Criar animações de interface fluidas e com intenção",
+      "Montar uma cena 3D interactiva com three.js",
+      "Fazer tudo correr bem num telemóvel modesto",
+    ],
+    stack: ["JavaScript", "GSAP", "three.js", "WebGL", "GLSL", "Blender"],
+    project: "Uma página interactiva em 3D, publicada, que conta uma história com scroll.",
+  },
+  {
+    slug: "programacao-assistida-ia",
+    level: "intermedio",
+    code: "11",
+    title: "Programação Assistida por IA",
+    short: "Programar mais e melhor com assistentes de IA, sem desligar o cérebro.",
+    description:
+      "Como trabalhar com assistentes de código e modelos de linguagem no dia-a-dia: escrever bons pedidos, rever o que a IA produz, testar, e integrar IA nas tuas próprias aplicações.",
+    tone: "num",
+    glyph: "✦",
+    file: "pedido.md",
+    snippet: ["## Contexto", "API em Node, testes com Jest", "## Tarefa", "- adicionar validação ao /login"],
+    modules: [
+      { title: "Como funciona um LLM", topics: ["Tokens e contexto", "Porque é que a IA erra", "Limites e custos"] },
+      { title: "Pedidos que funcionam", topics: ["Dar contexto", "Dividir a tarefa", "Exemplos e restrições"] },
+      { title: "Assistentes no editor", topics: ["Autocompletar e chat", "Agentes que editam ficheiros", "Quando não usar"] },
+      { title: "Rever código gerado", topics: ["Ler antes de aceitar", "Testes como rede de segurança", "Segurança e licenças"] },
+      { title: "IA nas tuas aplicações", topics: ["Chamar uma API de modelo", "RAG com os teus documentos", "Ferramentas e agentes"] },
+      { title: "Ética e trabalho", topics: ["Dados sensíveis", "Autoria e transparência", "O papel do programador"] },
+    ],
+    outcomes: [
+      "Usar assistentes de IA para ir mais depressa, sem perder qualidade",
+      "Detectar e corrigir erros no código gerado",
+      "Integrar um modelo de linguagem numa aplicação tua",
+    ],
+    stack: ["VS Code", "Git", "Node.js", "Python", "APIs de LLM"],
+    project: "Uma aplicação com uma funcionalidade de IA útil, construída com ajuda de IA e totalmente testada.",
   },
 ];
 
@@ -405,7 +562,12 @@ export type TemplateKind =
   | "topology"
   | "kanban"
   | "canvas"
-  | "audit";
+  | "audit"
+  | "binary"
+  | "algo"
+  | "portfolio"
+  | "scene3d"
+  | "prompt";
 
 export type Template = {
   id: string;
@@ -518,11 +680,56 @@ export const templates: Template[] = [
     stack: ["Jira", "Trello"],
     tree: ["squad/", "  backlog.csv", "  sprint-01/", "  retro.md", "  definicao-de-feito.md"],
   },
+  {
+    id: "dentro-do-pc",
+    name: "Dentro do computador",
+    track: "base-da-computacao",
+    kind: "binary",
+    description: "Fichas e exercícios de binário, hardware e sistema operativo, com um simulador de CPU.",
+    stack: ["Markdown", "Terminal"],
+    tree: ["base/", "  01-binario.md", "  02-hardware.md", "  03-so.md", "simulador/", "  cpu.html"],
+  },
+  {
+    id: "desafios-logica",
+    name: "100 desafios de lógica",
+    track: "fundamentos-de-programacao",
+    kind: "algo",
+    description: "Exercícios graduados com testes automáticos: corres, falhas, corriges, passas.",
+    stack: ["Python", "pytest"],
+    tree: ["desafios/", "  001_ola.py", "  002_par_impar.py", "  ...", "testes/", "  test_001.py"],
+  },
+  {
+    id: "portfolio-web",
+    name: "Portfólio pessoal",
+    track: "programacao-web",
+    kind: "portfolio",
+    description: "Site de uma página, sem frameworks, com projectos, contactos e modo escuro.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    tree: ["portfolio/", "  index.html", "  estilos.css", "  main.js", "imagens/", "  eu.jpg"],
+  },
+  {
+    id: "cena-3d",
+    name: "Cena 3D com scroll",
+    track: "javascript-animacao-3d",
+    kind: "scene3d",
+    description: "Cena three.js pronta: câmara, luzes, um modelo glTF e animação ligada ao scroll.",
+    stack: ["three.js", "GSAP", "Vite"],
+    tree: ["src/", "  cena.js", "  camara.js", "  scroll.js", "public/", "  modelo.glb"],
+  },
+  {
+    id: "assistente-ia",
+    name: "Assistente com IA",
+    track: "programacao-assistida-ia",
+    kind: "prompt",
+    description: "Chat que responde com base nos teus documentos, com testes e limites de custo.",
+    stack: ["Node.js", "API de LLM"],
+    tree: ["app/", "  chat.ts", "  pesquisa.ts", "  pedidos/", "    sistema.md", "test/", "  respostas.test.ts"],
+  },
 ];
 
 /** How a cohort works, drawn as a git graph on the home page. */
 export const method = [
-  { hash: "a1f9c3e", title: "Escolhes a trilha", text: "Seis especialidades, do código à rede, da nuvem ao produto." },
+  { hash: "a1f9c3e", title: "Escolhes a trilha", text: "Onze especialidades, da base da computação ao 3D, da rede à IA." },
   { hash: "b72d04a", title: "Aprendes a fazer", text: "Pouca teoria, muitos laboratórios. Cada aula termina com algo a funcionar." },
   { hash: "c3e8f17", title: "Entras numa squad", text: "Simulamos uma equipa de desenvolvimento real, com Scrum, sprints e code review." },
   { hash: "d40b9e2", title: "Constróis um projecto", text: "Usas os nossos templates como ponto de partida e entregas um projecto teu." },
@@ -532,4 +739,5 @@ export const method = [
 export const stackTicker = [
   "TypeScript", "React", "Next.js", "Node.js", "C#", ".NET", "Angular", "PostgreSQL", "Docker", "Kubernetes",
   "GitHub Actions", "AWS", "Terraform", "Linux", "Cisco", "Kali Linux", "Wireshark", "Scrum", "Figma",
+  "Python", "three.js", "GSAP", "WebGL", "HTML", "CSS",
 ];

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { trackBySlug, type Template, type TemplateKind } from "@/content/academy";
 import { useTilt } from "@/lib/useTilt";
+import { toneVar } from "@/components/home/Sections";
 
 const bar = (w: string, c = "var(--line-strong)", h = 6) => (
   <span className="block rounded-sm" style={{ width: w, height: h, background: c }} />
@@ -109,6 +110,103 @@ function Mock({ kind }: { kind: TemplateKind }) {
           ))}
         </div>
       );
+    case "binary":
+      return (
+        <div className="grid h-full grid-cols-[1fr_auto] items-center gap-4 p-4">
+          <div className="t-mono grid grid-cols-8 gap-1 text-[10px]">
+            {"0100000101010011".split("").map((b, i) => (
+              <span
+                key={i}
+                className={`grid h-5 place-items-center rounded-sm border transition-colors duration-300 ${b === "1" ? "border-type/60 bg-type/15 text-type" : "border-line-strong text-ink-faint"}`}
+                style={{ transitionDelay: `${i * 30}ms` }}
+              >
+                {b}
+              </span>
+            ))}
+            <span className="col-span-8 mt-2 text-ink-soft">
+              <span className="text-type">&quot;AS&quot;</span> = 65 83
+            </span>
+          </div>
+          <div className="relative grid h-20 w-20 place-items-center rounded-md border-2 border-line-strong bg-surface-2 transition-transform duration-500 group-hover:rotate-90">
+            {[0, 1, 2, 3].map((k) => (
+              <span key={k} className="absolute flex gap-1.5" style={{ transform: `rotate(${k * 90}deg) translateY(-46px)` }}>
+                {[0, 1, 2].map((j) => <span key={j} className="h-2 w-1 bg-line-strong" />)}
+              </span>
+            ))}
+            <span className="t-mono text-[11px] text-type">CPU</span>
+          </div>
+        </div>
+      );
+    case "algo":
+      return (
+        <svg viewBox="0 0 200 130" className="h-full w-full p-3" aria-hidden="true">
+          <rect x="70" y="6" width="60" height="18" rx="9" fill="var(--surface-2)" stroke="var(--str)" />
+          <text x="100" y="18.5" textAnchor="middle" fontSize="8" fill="var(--str)" fontFamily="var(--font-mono)">início</text>
+          <line x1="100" y1="24" x2="100" y2="38" stroke="var(--line-strong)" />
+          <polygon points="100,38 132,58 100,78 68,58" fill="var(--surface-2)" stroke="var(--num)" />
+          <text x="100" y="61" textAnchor="middle" fontSize="8" fill="var(--num)" fontFamily="var(--font-mono)">n % 2?</text>
+          <path d="M68 58 H34 V92" fill="none" stroke="var(--line-strong)" />
+          <path d="M132 58 H166 V92" fill="none" stroke="var(--line-strong)" />
+          <text x="48" y="54" fontSize="7" fill="var(--ink-faint)" fontFamily="var(--font-mono)">0</text>
+          <text x="146" y="54" fontSize="7" fill="var(--ink-faint)" fontFamily="var(--font-mono)">1</text>
+          <rect x="6" y="92" width="56" height="20" rx="3" fill="var(--surface-2)" stroke="var(--fn)" className="transition-opacity duration-300 group-hover:opacity-40" />
+          <text x="34" y="105" textAnchor="middle" fontSize="8" fill="var(--fn)" fontFamily="var(--font-mono)">&quot;par&quot;</text>
+          <rect x="138" y="92" width="56" height="20" rx="3" fill="var(--surface-2)" stroke="var(--kw)" />
+          <text x="166" y="105" textAnchor="middle" fontSize="8" fill="var(--kw)" fontFamily="var(--font-mono)">&quot;ímpar&quot;</text>
+          <text x="100" y="124" textAnchor="middle" fontSize="7.5" fill="var(--str)" fontFamily="var(--font-mono)">✔ 12/12 testes</text>
+        </svg>
+      );
+    case "portfolio":
+      return (
+        <div className="grid h-full content-start gap-3 p-4">
+          <div className="flex items-center gap-3">
+            <span className="h-10 w-10 rounded-full bg-[conic-gradient(var(--fn),var(--kw),var(--str),var(--fn))] transition-transform duration-700 group-hover:rotate-180" />
+            <span className="grid flex-1 gap-1.5">{bar("55%", "var(--ink)", 9)}{bar("35%")}</span>
+            <span className="relative h-4 w-8 rounded-full bg-surface-2"><span className="absolute left-0.5 top-0.5 h-3 w-3 rounded-full bg-fn transition-transform duration-300 group-hover:translate-x-4" /></span>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {["var(--fn)", "var(--str)", "var(--num)", "var(--kw)"].map((c, i) => (
+              <span key={c} className="grid gap-1 rounded-sm border border-line-strong bg-surface-2 p-1.5 transition-transform duration-300 group-hover:-translate-y-0.5" style={{ transitionDelay: `${i * 50}ms` }}>
+                <span className="h-9 rounded-sm" style={{ background: c, opacity: 0.45 }} />
+                {bar("60%", undefined, 4)}
+              </span>
+            ))}
+          </div>
+        </div>
+      );
+    case "scene3d":
+      return (
+        <div className="relative grid h-full place-items-center overflow-hidden [perspective:420px]">
+          <div className="absolute inset-x-0 bottom-0 h-1/2 origin-bottom [transform:rotateX(70deg)] bg-[linear-gradient(var(--line-strong)_1px,transparent_1px),linear-gradient(90deg,var(--line-strong)_1px,transparent_1px)] bg-size-[22px_22px] opacity-60" />
+          <div className="cube relative h-16 w-16 [transform-style:preserve-3d]">
+            {["rotateY(0deg)", "rotateY(90deg)", "rotateY(180deg)", "rotateY(-90deg)", "rotateX(90deg)", "rotateX(-90deg)"].map((r, i) => (
+              <span
+                key={r}
+                className="absolute inset-0 border border-kw/80"
+                style={{ transform: `${r} translateZ(32px)`, background: `color-mix(in srgb, var(--kw) ${10 + i * 5}%, transparent)` }}
+              />
+            ))}
+          </div>
+          <span className="t-mono absolute bottom-2 right-3 text-[9px] text-ink-faint">60 fps</span>
+          <style>{`.cube { animation: cube 9s linear infinite; transform: rotateX(-22deg) rotateY(30deg); } @keyframes cube { to { transform: rotateX(-22deg) rotateY(390deg); } } @media (prefers-reduced-motion: reduce) { .cube { animation: none; } }`}</style>
+        </div>
+      );
+    case "prompt":
+      return (
+        <div className="t-mono grid h-full content-start gap-2 p-4 text-[9.5px] leading-snug">
+          <span className="ml-auto max-w-[78%] rounded-md rounded-br-sm bg-suez px-2 py-1.5 text-on-suez">Quando abre a próxima turma de redes?</span>
+          <span className="max-w-[86%] rounded-md rounded-bl-sm border border-line-strong bg-surface-2 px-2 py-1.5 text-ink-soft">
+            Segundo <span className="text-num">calendario.md</span>, as datas ainda não foram publicadas. Fala connosco pelo WhatsApp.
+          </span>
+          <span className="flex w-12 gap-1 rounded-md border border-line-strong bg-surface-2 px-2 py-2">
+            {[0, 1, 2].map((k) => (
+              <span key={k} className="dot h-1.5 w-1.5 rounded-full bg-num" style={{ animationDelay: `${k * 160}ms` }} />
+            ))}
+          </span>
+          <span className="mt-1 text-str">✔ 24 respostas avaliadas</span>
+          <style>{`.dot { animation: dot 1s ease-in-out infinite; } @keyframes dot { 50% { transform: translateY(-3px); opacity: 0.4; } } @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }`}</style>
+        </div>
+      );
   }
 }
 
@@ -136,6 +234,7 @@ export function TemplateCard({ template }: { template: Template }) {
   const ref = useRef<HTMLDivElement>(null);
   useTilt(ref, 5);
   const track = trackBySlug(template.track);
+  const files = template.tree.filter((f) => !f.trim().endsWith("/") && f.trim() !== "...").length;
 
   return (
     <div ref={ref} data-reveal className="flip group h-[400px]" data-flipped={flipped}>
@@ -158,7 +257,11 @@ export function TemplateCard({ template }: { template: Template }) {
             </div>
           </div>
           <div className="grid gap-2 border-t border-line p-5">
-            <p className="t-label text-ink-faint">{track?.title.split(/[:&]/)[0].trim()}</p>
+            <p className="t-label flex min-w-0 items-center gap-2 text-ink-faint">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: track ? toneVar(track.tone) : undefined }} />
+              <span className="min-w-0 truncate">{track?.title.split(/[:&]/)[0].trim()}</span>
+              <span className="ml-auto shrink-0">{files} ficheiros</span>
+            </p>
             <h3 className="t-h3 text-[1.25rem]!">{template.name}</h3>
             <p className="text-[0.875rem] text-ink-soft">{template.description}</p>
             <div className="mt-1 flex flex-wrap gap-1.5">

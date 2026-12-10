@@ -8,6 +8,7 @@ const description =
   "Seis trilhas práticas em Luanda e online: engenharia de software, DevOps e cloud, redes, cibersegurança, product management e carreira.";
 
 export const metadata: Metadata = {
+<<<<<<< HEAD
   title: "Formações em Programação, Cloud e Cibersegurança",
   description,
   alternates: { canonical: "/formacoes/" },
@@ -28,6 +29,10 @@ const coursesListSchema = {
     url: `${SITE_URL}/formacoes/${t.slug}/`,
     name: t.title,
   })),
+=======
+  title: "Formações",
+  description: "Onze trilhas práticas, do iniciante ao avançado: base da computação, programação, web, 3D, IA, DevOps e cloud, redes, cibersegurança, produto e carreira.",
+>>>>>>> 37e9941 (feat: add question banks for various tracks and implement round drawing logic)
 };
 
 export default function Page() {

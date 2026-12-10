@@ -49,7 +49,6 @@ export function PageIntro({
 
   return (
     <section ref={ref} className="relative isolate overflow-hidden pb-16 pt-[clamp(140px,16vw,200px)]" data-bit={bit}>
-      <div className="grid-bg absolute inset-0 -z-10" />
       <span data-mark className="absolute -right-20 top-10 -z-10 block opacity-25 sm:right-[4%]">
         <Mark className="h-[300px] w-[300px] text-suez sm:h-[440px] sm:w-[440px]" />
       </span>

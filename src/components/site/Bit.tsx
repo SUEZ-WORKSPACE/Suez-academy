@@ -6,7 +6,8 @@ import { BIT_EVENT, type BitMood } from "@/lib/bit";
 
 const GREETINGS: Record<string, string> = {
   "/": "Olá! Sou o Bit 👋 Escreve `help` no terminal ali em cima.",
-  "/formacoes": "Seis trilhas. Qual é a tua? Eu gosto de todas 🤖",
+  "/formacoes": "Onze trilhas, do iniciante ao avançado. Qual é a tua? 🤖",
+  "/desafios": "Escolhe uma sala e entra. O quadro está à tua espera 🧠",
   "/aprender": "Faz scroll para entrar no túnel. Aperta o cinto! 🚀",
   "/templates": "Clica num template para veres a estrutura de ficheiros.",
   "/contactos": "Deixa os teus dados. Respondemos rapidinho!",

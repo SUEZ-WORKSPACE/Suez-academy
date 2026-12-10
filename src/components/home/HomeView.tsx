@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { useReveal } from "@/lib/useReveal";
 import { Hero } from "./Hero";
-import { Cta, Method, TemplatesPreview, Ticker, Tracks, TunnelTeaser } from "./Sections";
+import { ChallengeTeaser, Cta, Method, TemplatesPreview, Ticker, Tracks, TunnelTeaser } from "./Sections";
 
 export function HomeView() {
   const ref = useRef<HTMLDivElement>(null);
@@ -14,6 +14,7 @@ export function HomeView() {
       <Ticker />
       <Tracks />
       <TunnelTeaser />
+      <ChallengeTeaser />
       <Method />
       <TemplatesPreview />
       <Cta />
